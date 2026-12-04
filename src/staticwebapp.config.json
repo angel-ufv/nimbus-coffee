@@ -1,0 +1,17 @@
+{
+  "routes": [
+    {
+      "route": "/staff/*",
+      "allowedRoles": ["authenticated"]
+    }
+  ],
+  "responseOverrides": {
+    "401": {
+      "statusCode": 302,
+      "redirect": "/.auth/login/github"
+    },
+    "404": {
+      "rewrite": "/404.html"
+    }
+  }
+}
