@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff area · Nimbus Coffee</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <div class="logo">Nimbus <span>Coffee</span></div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/.auth/logout">Log out</a>
+    </nav>
+  </header>
+
+  <main class="center">
+    <h1>Staff area</h1>
+    <p id="welcome">Only signed-in users can see this page.</p>
+
+    <div class="panel">
+      <strong>This week's shifts</strong>
+      <ul>
+        <li>Monday &ndash; Wednesday: Anna</li>
+        <li>Thursday &ndash; Friday: Marco</li>
+        <li>Weekend: Lucía</li>
+      </ul>
+      <small id="details"></small>
+    </div>
+  </main>
+
+  <script>
+    // /.auth/me is a built-in endpoint of Azure Static Web Apps.
+    // It returns who is signed in, so the page needs no backend of its own.
+    fetch('/.auth/me')
+      .then(function (response) { return response.json(); })
+      .then(function (data) {
+        var user = data.clientPrincipal;
+        if (!user) return;
+        document.getElementById('welcome').textContent =
+          'Welcome, ' + user.userDetails + '!';
+        document.getElementById('details').textContent =
+          'Signed in with: ' + user.identityProvider + ' · Roles: ' + user.userRoles.join(', ');
+      })
+      .catch(function () { /* page still works without the greeting */ });
+  </script>
+</body>
+</html>
