@@ -17,6 +17,13 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+      - name: Quality check - block unfinished content
+        run: |
+          if grep -q "TODO" src/index.html; then
+            echo "::error::src/index.html contains TODO. Deployment stopped."
+            exit 1
+          fi
+          echo "Quality check passed: no TODO found."
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
